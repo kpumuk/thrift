@@ -477,6 +477,10 @@ for truncated input. Code that rescues `EOFError` there must rescue
 `Thrift::ProtocolException` for input that ends inside a `\u` escape from any transport, not
 only from a memory buffer.
 
+`Thrift::Struct#differences` has been removed. `==` still tells you whether two structs are
+equal, but the library no longer lists the fields that differ. Compare the fields yourself
+if you need that list.
+
 ### 0.25.0
 
 Ruby 2.7 support has been removed because the runtime reached end of life on

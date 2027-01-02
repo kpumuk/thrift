@@ -165,19 +165,6 @@ module Thrift
       total
     end
 
-    def differences(other)
-      diffs = []
-      unless other.is_a?(self.class)
-        diffs << "Different class!"
-      else
-        each_field do |fid, field_info|
-          name = field_info[:name]
-          diffs << "#{name} differs!" unless instance_variable_get("@#{name}") == other.instance_variable_get("@#{name}")
-        end
-      end
-      diffs
-    end
-
     def self.field_accessor(klass, field_info)
       field_name_sym = field_info[:name].to_sym
       klass.send :attr_reader, field_name_sym

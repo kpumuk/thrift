@@ -38,10 +38,6 @@ module Thrift
       write_message(name, MessageTypes::ONEWAY, args_class, args)
     end
 
-    def send_message_args(args_class, args)
-      write_message(nil, nil, args_class, args)
-    end
-
     def receive_message_begin
       fname, mtype, rseqid = @iprot.read_message_begin
       [fname, mtype, rseqid]
@@ -90,10 +86,10 @@ module Thrift
       args.each do |k, v|
         data.send("#{k}=", v)
       end
-      seqid = next_seqid! unless name.nil?
+      seqid = next_seqid!
 
       flush_result = begin
-        @oprot.write_message_begin(name, type, seqid) unless name.nil?
+        @oprot.write_message_begin(name, type, seqid)
         data.write(@oprot)
         @oprot.write_message_end
         @oprot.trans.flush
