@@ -183,7 +183,7 @@ RUN mkdir -p $HOME/haxe/lib && \
     haxelib install --always uuid 2>&1 > /dev/null
 USER root
 
-ENV GRADLE_VERSION="8.4"
+ENV GRADLE_VERSION="8.14.9"
 RUN apt-get install -y --no-install-recommends \
   `# Java dependencies` \
   ant \
@@ -192,7 +192,7 @@ RUN apt-get install -y --no-install-recommends \
   openjdk-17-jdk-headless && \
   `# Gradle` \
   wget https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip -q -O /tmp/gradle-$GRADLE_VERSION-bin.zip && \
-  (echo "3e1af3ae886920c3ac87f7a91f816c0c7c436f276a6eefdb3da152100fef72ae  /tmp/gradle-$GRADLE_VERSION-bin.zip" | sha256sum -c -) && \
+  (echo "a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff  /tmp/gradle-$GRADLE_VERSION-bin.zip" | sha256sum -c -) && \
   unzip -d /tmp /tmp/gradle-$GRADLE_VERSION-bin.zip && \
   mv /tmp/gradle-$GRADLE_VERSION /usr/local/gradle && \
   ln -s /usr/local/gradle/bin/gradle /usr/local/bin

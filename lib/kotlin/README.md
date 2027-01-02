@@ -16,7 +16,7 @@ this kotlin library uses a multi-module project setup for separation of concern:
 
 ## How to compile
 
-This library is managed using Gradle 6.9.2, run the following command (requires C++ thrift compiler):
+This library is managed using Gradle 8.14 (latest patch release), run the following command (requires C++ thrift compiler):
 
 ```bash
 gradle build
